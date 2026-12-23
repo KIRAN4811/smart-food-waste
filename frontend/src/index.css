@@ -1,0 +1,138 @@
+@import "tailwindcss";
+@import "./styles/glass-tokens.css";
+@import "./styles/themes.css";
+@import "./styles/glass-utilities.css";
+@import "./styles/liquid-morphism.css";
+
+@theme {
+  --color-brand: #10b981;
+  --color-canvas: #0b1020;
+  --color-canvas-secondary: #111a2e;
+  --color-ink: #f8fafc;
+  --color-muted: #a5b4cc;
+  --color-canteen: #10b981;
+  --color-hostel: #3b82f6;
+  --color-restaurant: #f97316;
+  --color-retailer: #a855f7;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: #f8fafc;
+    background-color: #0b1020;
+    color-scheme: dark;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    &:focus-visible {
+      outline: 2px solid var(--portal-primary, #10b981);
+      outline-offset: 2px;
+    }
+  }
+}
+
+/* Automatic Liquid Glass adaptation for existing secondary CRUD/Profile/Report pages */
+.liquid-scope .bg-white {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.04)) !important;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  color: #f8fafc;
+}
+
+.liquid-scope .bg-slate-50,
+.liquid-scope .bg-slate-50\/70 {
+  background-color: rgba(15, 23, 42, 0.5) !important;
+}
+
+.liquid-scope .bg-slate-100 {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+.liquid-scope .text-slate-900,
+.liquid-scope .text-slate-800,
+.liquid-scope .text-\[\#1E293B\] {
+  color: #f8fafc !important;
+}
+
+.liquid-scope .text-slate-700,
+.liquid-scope .text-slate-600 {
+  color: #cbd5e1 !important;
+}
+
+.liquid-scope .text-slate-500,
+.liquid-scope .text-slate-400,
+.liquid-scope .text-\[\#64748B\] {
+  color: #a5b4cc !important;
+}
+
+.liquid-scope .border-slate-200,
+.liquid-scope .border-slate-200\/80,
+.liquid-scope .border-slate-200\/70,
+.liquid-scope .border-slate-300,
+.liquid-scope .border-slate-100 {
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+.liquid-scope .divide-slate-100 > :not([hidden]) ~ :not([hidden]),
+.liquid-scope .divide-slate-200 > :not([hidden]) ~ :not([hidden]) {
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+.liquid-scope input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+.liquid-scope select,
+.liquid-scope textarea {
+  background-color: rgba(15, 23, 42, 0.62) !important;
+  border-color: rgba(255, 255, 255, 0.15) !important;
+  color: #f8fafc !important;
+}
+
+.liquid-scope tbody tr:hover {
+  background-color: rgba(255, 255, 255, 0.05) !important;
+}
+
+/* Native <dialog> modal liquid scrim */
+dialog:modal {
+  overscroll-behavior: contain;
+  background: rgba(15, 23, 42, 0.92);
+  color: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+dialog::backdrop {
+  background-color: rgba(2, 6, 23, 0.72);
+  backdrop-filter: blur(8px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+dialog[open] {
+  animation: modal-fade-in 180ms ease-out;
+}
+
+@keyframes modal-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.table-scroll {
+  overflow: auto;
+  max-inline-size: 100%;
+  container-type: inline-size;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}

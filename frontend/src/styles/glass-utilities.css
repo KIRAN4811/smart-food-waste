@@ -1,0 +1,82 @@
+/* Centralized Glassmorphism Utility Classes */
+.glass-surface {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  border-radius: var(--glass-radius);
+  box-shadow: var(--glass-shadow);
+  transition: transform var(--transition-smooth), border-color var(--transition-smooth), background var(--transition-smooth);
+}
+
+.glass-surface:hover {
+  border-color: var(--glass-border-hover);
+}
+
+.glass-surface-strong {
+  background: var(--glass-bg-strong);
+  backdrop-filter: blur(calc(var(--glass-blur) + 4px));
+  -webkit-backdrop-filter: blur(calc(var(--glass-blur) + 4px));
+  border: 1px solid var(--glass-border);
+  border-radius: var(--glass-radius);
+  box-shadow: var(--glass-shadow);
+}
+
+.glass-btn {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  color: var(--text-primary);
+  transition: all var(--transition-smooth);
+}
+
+.glass-btn:hover:not(:disabled) {
+  background: var(--portal-soft, rgba(16, 185, 129, 0.14));
+  border-color: var(--portal-primary, #10b981);
+}
+
+.glass-field {
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  color: var(--text-primary);
+  transition: border-color var(--transition-smooth), box-shadow var(--transition-smooth);
+}
+
+.glass-field::placeholder {
+  color: var(--text-secondary);
+  opacity: 0.85;
+}
+
+.glass-field:focus {
+  outline: none;
+  border-color: var(--portal-primary, #10b981);
+  box-shadow: 0 0 0 3px var(--portal-soft, rgba(16, 185, 129, 0.18));
+}
+
+/* Transparent outline icon styling */
+.glass-icon {
+  background: transparent !important;
+  color: var(--portal-secondary, currentColor);
+  opacity: 0.9;
+  transition: opacity var(--transition-smooth), transform var(--transition-smooth), color var(--transition-smooth);
+}
+
+.glass-icon:hover,
+.glass-icon-active {
+  opacity: 1;
+  color: var(--portal-primary, currentColor);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass-surface,
+  .glass-btn,
+  .glass-field,
+  .glass-icon {
+    transition: none !important;
+  }
+}
