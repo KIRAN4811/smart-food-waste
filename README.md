@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Smart Food Waste Management System
 
 A full-stack web application for college canteens, hostels, restaurants, and food retailers to manage food preparation, sales, inventory, and food waste using historical records.
@@ -138,3 +139,6 @@ What this means:
 
 Frontend URL:
 - App: http://localhost:5173
+=======
+# smart-food-waste
+>>>>>>> 2b3ee99d58bef4eff7df112c4dfebc01f84ee7a7
